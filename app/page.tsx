@@ -11,6 +11,8 @@ import { EventsSection } from '@/components/organisms/EventsSection';
 import { Footer } from '@/components/organisms/Footer';
 import { MatureWarningModal } from '@/components/molecules/MatureWarningModal';
 import { RulesModal } from '@/components/molecules/RulesModal';
+import { ServerInfoModal } from '@/components/molecules/ServerInfoModal';
+import { ComingSoonModal } from '@/components/molecules/ComingSoonModal';
 
 const HERO_IMAGE = '/images/hero-bg.jpg';
 const GROUPS_BG = '/images/bg-image-2.png';
@@ -21,21 +23,27 @@ export default function Home() {
   const [selectedGroup, setSelectedGroup] = useState<InnerGroup | null>(null);
   const [isRulesOpen, setIsRulesOpen] = useState(false);
   const [isMatureOpen, setIsMatureOpen] = useState(false);
+  const [isServerInfoOpen, setIsServerInfoOpen] = useState(false);
+  const [isSocialComingSoonOpen, setIsSocialComingSoonOpen] = useState(false);
+  const [selectedSocialPlatform, setSelectedSocialPlatform] = useState('');
 
   const handleSelectGroup = (group: InnerGroup) => {
     setSelectedGroup(group);
     if (group.mature) {
       setIsMatureOpen(true);
     } else {
-      window.open(group.link, '_blank', 'noopener,noreferrer');
+      setIsServerInfoOpen(true);
     }
   };
 
   const handleConfirmMature = () => {
-    if (selectedGroup) {
-      window.open(selectedGroup.link, '_blank', 'noopener,noreferrer');
-    }
     setIsMatureOpen(false);
+    setIsServerInfoOpen(true);
+  };
+
+  const handleOpenSocialComingSoon = (platform: string) => {
+    setSelectedSocialPlatform(platform);
+    setIsSocialComingSoonOpen(true);
   };
 
   return (
@@ -58,13 +66,28 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <Footer onOpenRules={() => setIsRulesOpen(true)} />
+      <Footer
+        onOpenRules={() => setIsRulesOpen(true)}
+        onOpenSocialComingSoon={handleOpenSocialComingSoon}
+      />
 
       {/* Dialog Modals */}
       <MatureWarningModal
         isOpen={isMatureOpen}
         onClose={() => setIsMatureOpen(false)}
         onConfirm={handleConfirmMature}
+      />
+
+      <ServerInfoModal
+        isOpen={isServerInfoOpen}
+        group={selectedGroup}
+        onClose={() => setIsServerInfoOpen(false)}
+      />
+
+      <ComingSoonModal
+        isOpen={isSocialComingSoonOpen}
+        platformName={selectedSocialPlatform}
+        onClose={() => setIsSocialComingSoonOpen(false)}
       />
 
       <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />

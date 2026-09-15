@@ -10,18 +10,26 @@ import { Shield } from 'lucide-react';
 
 interface FooterProps {
   onOpenRules: () => void;
+  onOpenSocialComingSoon?: (platformName: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenRules }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenRules, onOpenSocialComingSoon }) => {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   const socialLinks = [
-    { label: 'YouTube', href: 'https://youtube.com' },
-    { label: 'Discord', href: 'https://discord.com' },
-    { label: 'TikTok', href: 'https://tiktok.com' },
-    { label: 'Instagram', href: 'https://instagram.com' },
+    { label: 'YouTube' },
+    { label: 'Discord' },
+    { label: 'TikTok' },
+    { label: 'Instagram' },
   ];
+
+  const handleSocialClick = (e: React.MouseEvent, label: string) => {
+    e.preventDefault();
+    if (onOpenSocialComingSoon) {
+      onOpenSocialComingSoon(label);
+    }
+  };
 
   return (
     <footer id="footer" className="relative overflow-hidden border-t border-white/10 bg-black text-white">
@@ -100,15 +108,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenRules }) => {
           {/* Socials */}
           <div className="flex items-center gap-4">
             {socialLinks.map((s) => (
-              <a
+              <button
                 key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-white/60 transition-colors hover:text-emerald-300"
+                onClick={(e) => handleSocialClick(e, s.label)}
+                className="text-xs text-white/60 transition-colors hover:text-emerald-300 cursor-pointer"
               >
                 {s.label}
-              </a>
+              </button>
             ))}
           </div>
         </div>
