@@ -78,7 +78,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
         </div>
         <div className="flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-300">
           <Calendar className="h-3 w-3" />
-          <span>{t.countdown?.subtitle || 'November 17, 2026'}</span>
+          <span>{t.countdown?.subtitle || 'December 23, 2026'}</span>
         </div>
       </div>
 
