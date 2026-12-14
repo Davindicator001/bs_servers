@@ -18,8 +18,10 @@ import {
   PartyPopper,
   Shield,
   Skull,
+  Handshake,
   ArrowUpRight,
   AlertTriangle,
+  Clock,
 } from 'lucide-react';
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -36,6 +38,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
   PartyPopper,
   Shield,
   Skull,
+  Handshake,
 };
 
 interface GroupCardProps {
@@ -115,13 +118,20 @@ export const GroupCard: React.FC<GroupCardProps> = ({
         }}
       />
 
-      {/* Mature warning badge */}
-      {group.mature && (
-        <div className="absolute top-4 end-4 flex items-center gap-1.5 rounded-md border border-red-500/50 bg-red-950/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-red-400">
-          <AlertTriangle className="h-3 w-3" />
-          {t.groups.warning}
-        </div>
-      )}
+      {/* Badges */}
+      <div className="absolute top-4 end-4 flex items-center gap-1.5">
+        {group.mature ? (
+          <div className="flex items-center gap-1 rounded-md border border-red-500/50 bg-red-950/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-400">
+            <AlertTriangle className="h-3 w-3" />
+            {t.groups.warning}
+          </div>
+        ) : (
+          <div className="flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+            <Clock className="h-3 w-3" />
+            {t.serverModal?.badge || 'COMING SOON'}
+          </div>
+        )}
+      </div>
 
       <div className="relative z-10 flex items-start justify-between">
         <div
@@ -142,9 +152,9 @@ export const GroupCard: React.FC<GroupCardProps> = ({
         </h3>
         <p className="mt-1.5 text-sm text-white/55">{desc}</p>
         <span
-          className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold ${accent.iconText} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
+          className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold ${accent.iconText} opacity-80 transition-opacity duration-300 group-hover:opacity-100`}
         >
-          {t.groups.join} <ArrowUpRight className="h-3 w-3" />
+          {t.serverModal?.title || 'Server Info'} <ArrowUpRight className="h-3 w-3" />
         </span>
       </div>
     </motion.div>

@@ -9,6 +9,9 @@ export interface InnerGroup {
 
 export const MAIN_WHATSAPP_LINK = 'https://chat.whatsapp.com/bs-realms-main';
 
+// Customizable server availability launch date (YYYY-MM-DDTHH:mm:ss)
+export const SERVER_RELEASE_DATE = '2026-12-23T00:00:00';
+
 export const INNER_GROUPS: InnerGroup[] = [
   { name: 'BS Realms', iconName: 'Globe', accent: 'emerald', link: 'https://chat.whatsapp.com/bs-realms', span: 'lg' },
   { name: 'Skills', iconName: 'Zap', accent: 'amber', link: 'https://chat.whatsapp.com/skills' },
@@ -19,7 +22,7 @@ export const INNER_GROUPS: InnerGroup[] = [
   { name: 'Events 📅', iconName: 'Calendar', accent: 'cyan', link: 'https://chat.whatsapp.com/events' },
   { name: 'Lifesteal ❤️‍🔥', iconName: 'Heart', accent: 'rose', link: 'https://chat.whatsapp.com/lifesteal' },
   { name: 'Anarchy 🧨', iconName: 'Flame', accent: 'orange', link: 'https://chat.whatsapp.com/anarchy' },
-  { name: 'Rich 🤑 💎 💰 💸', iconName: 'Coins', accent: 'emerald', link: 'https://chat.whatsapp.com/rich' },
+  { name: 'Trade 🤝 💎 💰 💸', iconName: 'Handshake', accent: 'emerald', link: 'https://chat.whatsapp.com/trade' },
   { name: 'Party 🎉', iconName: 'PartyPopper', accent: 'pink', link: 'https://chat.whatsapp.com/party' },
   { name: 'RPG 🛡️', iconName: 'Shield', accent: 'blue', link: 'https://chat.whatsapp.com/rpg' },
   { name: 'DORO (Only for 18+ 🔞)', iconName: 'Skull', accent: 'mature', link: 'https://chat.whatsapp.com/doro', mature: true, span: 'wide' },
@@ -175,7 +178,7 @@ export const TRANSLATIONS: Record<string, any> = {
       'Events 📅': 'Tournaments, seasonal festivals, and live community events.',
       'Lifesteal ❤️‍🔥': 'Steal hearts, lose hearts — high-stakes survival chaos.',
       'Anarchy 🧨': 'No rules. No mercy. Pure unfiltered Minecraft anarchy.',
-      'Rich 🤑 💎 💰 💸': 'Economy, trading, and flex your in-game wealth.',
+      'Trade 🤝 💎 💰 💸': 'Economy, trading, item exchanges, and market flex.',
       'Party 🎉': 'Hang out, minigames, and good vibes only.',
       'RPG 🛡️': 'Quests, classes, and deep roleplaying adventures.',
       'DORO (Only for 18+ 🔞)': 'Mature content channel. Strictly 18+. Enter at your own risk.',
@@ -248,7 +251,7 @@ export const TRANSLATIONS: Record<string, any> = {
       'Events 📅': 'Torneos, festivales estacionales y eventos en vivo.',
       'Lifesteal ❤️‍🔥': 'Roba corazones, pierde corazones — caos de supervivencia.',
       'Anarchy 🧨': 'Sin reglas. Sin piedad. Anarquía pura de Minecraft.',
-      'Rich 🤑 💎 💰 💸': 'Economía, comercio y presume tu riqueza en el juego.',
+      'Trade 🤝 💎 💰 💸': 'Economía, comercio y presume tu riqueza en el juego.',
       'Party 🎉': 'Relájate, minijuegos y solo buenas vibras.',
       'RPG 🛡️': 'Misiones, clases y aventuras de rol profundas.',
       'DORO (Only for 18+ 🔞)': 'Canal de contenido maduro. Estrictamente 18+.',
@@ -321,7 +324,7 @@ export const TRANSLATIONS: Record<string, any> = {
       'Events 📅': 'Tournois, festivals et animations en direct.',
       'Lifesteal ❤️‍🔥': 'Volez des cœurs — mode survie impitoyable.',
       'Anarchy 🧨': 'Aucune règle. Aucune pitié. Anarchie totale.',
-      'Rich 🤑 💎 💰 💸': 'Économie, commerce et étalage de richesse.',
+      'Trade 🤝 💎 💰 💸': 'Économie, commerce et étalage de richesse.',
       'Party 🎉': 'Détente, mini-jeux et bonne ambiance.',
       'RPG 🛡️': 'Quêtes, classes et aventures de rôle.',
       'DORO (Only for 18+ 🔞)': 'Canal de contenu mature. Strictement 18+.',
@@ -394,7 +397,7 @@ export const TRANSLATIONS: Record<string, any> = {
       'Events 📅': 'Torneios e eventos ao vivo.',
       'Lifesteal ❤️‍🔥': 'Roube corações e sobreviva ao caos.',
       'Anarchy 🧨': 'Sem regras. Sem piedade. Anarquia pura.',
-      'Rich 🤑 💎 💰 💸': 'Economia, comércio e ostentação.',
+      'Trade 🤝 💎 💰 💸': 'Economia, comércio e ostentação.',
       'Party 🎉': 'Diversão, minijogos e boas vibrações.',
       'RPG 🛡️': 'Missões, classes e aventuras de RPG.',
       'DORO (Only for 18+ 🔞)': 'Canal de conteúdo adulto. Estritamente +18.',
@@ -467,7 +470,7 @@ export const TRANSLATIONS: Record<string, any> = {
       'Events 📅': 'بطولات ومهرجانات موسمية وأحداث مباشرة.',
       'Lifesteal ❤️‍🔥': 'اسرق القلوب، اخسر القلوب — فوضى بقاء عالية المخاطر.',
       'Anarchy 🧨': 'لا قوانين. لا رحمة. فوضى ماينكرافت الخالصة.',
-      'Rich 🤑 💎 💰 💸': 'اقتصاد وتجارة وأظهر ثروتك في اللعبة.',
+      'Trade 🤝 💎 💰 💸': 'اقتصاد وتجارة وأظهر ثروتك في اللعبة.',
       'Party 🎉': 'استرخِ، ألعاب مصغرة وأجواء رائعة فقط.',
       'RPG 🛡️': 'مهام، فئات، ومغامرات لعب أدوار عميقة.',
       'DORO (Only for 18+ 🔞)': 'قناة محتوى للبالغين. 18+ فقط. ادخل على مسؤوليتك.',
@@ -540,7 +543,7 @@ export const TRANSLATIONS: Record<string, any> = {
       'Events 📅': 'टूर्नामेंट और लाइव इवेंट।',
       'Lifesteal ❤️‍🔥': 'हार्ट चुराएं — सर्वाइवल का रोमांच।',
       'Anarchy 🧨': 'कोई नियम नहीं। शुद्ध Minecraft अराजकता।',
-      'Rich 🤑 💎 💰 💸': 'अर्थव्यवस्था और ट्रेडिंग।',
+      'Trade 🤝 💎 💰 💸': 'अर्थव्यवस्था और ट्रेडिंग।',
       'Party 🎉': 'मिनीगेम्स और सिर्फ अच्छी वाइब्स।',
       'RPG 🛡️': 'क्वेस्ट और रोलप्लेइंग एडवेंचर।',
       'DORO (Only for 18+ 🔞)': 'वयस्क सामग्री चैनल। केवल 18+।',

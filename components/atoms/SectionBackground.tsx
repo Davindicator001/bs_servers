@@ -20,10 +20,10 @@ export const SectionBackground: React.FC<SectionBackgroundProps> = ({
         src={src}
         alt={alt}
         fill
-        className="block h-full w-full object-cover"
+        className="block h-full w-full object-cover opacity-90"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-black/85 to-black" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.6)_100%)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.4)_100%)]" />
     </div>
   );
 };

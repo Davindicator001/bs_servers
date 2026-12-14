@@ -8,6 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { MAIN_WHATSAPP_LINK } from '@/lib/data';
 import { ParticleBackground } from '@/components/atoms/ParticleBackground';
 import SectionBackground from '@/components/atoms/SectionBackground';
+import { CountdownTimer } from '@/components/molecules/CountdownTimer';
 
 interface HeroSectionProps {
   heroImage?: string;
@@ -21,7 +22,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-24 pb-16"
     >
       {/* Background image */}
       <div className="absolute inset-0 z-0">
@@ -30,10 +31,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           alt="BS Realms Hero Background"
           fill
           priority
-          className="block h-full w-full object-cover"
+          className="block h-full w-full object-cover opacity-95"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.7)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/90" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(0,0,0,0.4)_100%)]" />
       </div>
 
       {/* Particles */}
@@ -77,7 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <a
             href={MAIN_WHATSAPP_LINK}
@@ -97,6 +98,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {t.hero.secondary}
           </a>
         </motion.div>
+
+        {/* Live Server Release Countdown Widget */}
+        <CountdownTimer />
       </div>
 
       <motion.div
