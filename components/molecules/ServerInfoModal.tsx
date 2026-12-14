@@ -92,7 +92,7 @@ export const ServerInfoModal: React.FC<ServerInfoModalProps> = ({
                       {t.serverModal?.title || 'Server Availability Notice'}
                     </h4>
                     <p className="mt-1 text-xs leading-normal text-white/60">
-                      {t.serverModal?.subtitle || 'This server is currently being forged and will be available on November 17, 2026.'}
+                      {t.serverModal?.subtitle || 'This server is currently being forged and will be available on December 23, 2026.'}
                     </p>
                   </div>
                 </div>
