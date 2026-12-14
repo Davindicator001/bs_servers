@@ -10,7 +10,7 @@ export interface InnerGroup {
 export const MAIN_WHATSAPP_LINK = 'https://chat.whatsapp.com/bs-realms-main';
 
 // Customizable server availability launch date (YYYY-MM-DDTHH:mm:ss)
-export const SERVER_RELEASE_DATE = '2026-11-17T00:00:00';
+export const SERVER_RELEASE_DATE = '2026-12-23T00:00:00';
 
 export const INNER_GROUPS: InnerGroup[] = [
   { name: 'BS Realms', iconName: 'Globe', accent: 'emerald', link: 'https://chat.whatsapp.com/bs-realms', span: 'lg' },
